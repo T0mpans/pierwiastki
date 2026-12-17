@@ -1,6 +1,10 @@
 package com.example.myapplicationtb;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,5 +19,18 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        Button button = findViewById(R.id.button);
+        EditText editText = findViewById(R.id.editTextText);
+        TextView textView = findViewById(R.id.textView);
+
+        button.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        textView.setText(Kalkulator.pierwiastek(Double.parseDouble(editText.getText().toString()))+"");
+
+                    }
+                }
+        );
     }
 }
